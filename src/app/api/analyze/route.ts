@@ -23,25 +23,28 @@ export async function POST(request: Request) {
     if (!imageBase64) return NextResponse.json({ error: 'Missing image' }, { status: 400 })
 
     const base64Data = imageBase64.split(',')[1] || imageBase64
-    const model = ai.getGenerativeModel({ model: "gemini-1.5-flash" })
 
     const prompt = "Extract running activity details from this screenshot. Set 'verified' to true if distance_km is 10 or more."
 
-    const result = await model.generateContent({
-      contents: [{
-        role: 'user',
-        parts: [
-          { text: prompt },
-          { inlineData: { data: base64Data, mimeType: "image/jpeg" } }
-        ]
-      }],
-      generationConfig: {
+    const response = await ai.models.generateContent({
+      model: "gemini-2.0-flash",
+      contents: [
+        {
+          role: 'user',
+          parts: [
+            { text: prompt },
+            { inlineData: { data: base64Data, mimeType: "image/jpeg" } }
+          ]
+        }
+      ],
+      config: {
         responseMimeType: "application/json",
         responseSchema: responseSchema
       }
     })
 
-    const data = JSON.parse(result.response.text())
+    const text = response.text ?? ''
+    const data = JSON.parse(text)
     return NextResponse.json({ success: true, data })
 
   } catch (err: any) {
