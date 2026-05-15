@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-volt: var(--volt);
+  --color-espresso: var(--espresso);
+  --color-espresso-light: var(--espresso-light);
+  --color-accent-orange: var(--accent-orange);
+  --color-text-dim: var(--text-dim);
+}
+
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --espresso: #1a1a1a;
+  --espresso-light: #2a2a2a;
+  --volt: #d4ff00; /* RunThePlace Accent Color */
+  --accent-orange: #ff6b00;
+  --text-dim: #a0a0a0;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-volt selection:text-black;
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+/* Custom UI Utils */
+.glass-panel {
+  @apply bg-espresso/50 border border-white/10 backdrop-blur-md rounded-2xl;
+}
+
+.btn-primary {
+  @apply bg-volt text-black font-bold py-4 px-8 rounded-xl transition-all active:scale-95 hover:brightness-110 disabled:opacity-50 disabled:pointer-events-none;
+}
+
+/* Stamp Texture Animation */
+@keyframes stamp-grain {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-1px, 1px); }
+  40% { transform: translate(-1px, -1px); }
+  60% { transform: translate(1px, 1px); }
+  80% { transform: translate(1px, -1px); }
+}
+
+.stamp-texture {
+  position: relative;
+}
+
+.stamp-texture::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+  opacity: 0.15;
+  pointer-events: none;
+}
